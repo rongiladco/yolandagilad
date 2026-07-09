@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yolanda Gilad — Original Abstract Paintings</title>
+<style>
+  :root {
+    --wall: #f7f5f1;
+    --wall-raised: #efebe3;
+    --ink: #1c1a17;
+    --ink-soft: #6b6459;
+    --line: #ddd6c9;
+    --accent: #a3312b;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--wall);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sans {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.75rem;
+    background: rgba(247, 245, 241, 0.88);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wordmark {
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  nav .menu-toggle { display: none; }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 5rem 1.75rem 6rem;
+  }
+  .hero-copy .eyebrow {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 1rem;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    line-height: 1.05;
+    font-weight: 400;
+    margin: 0 0 1.1rem;
+    text-wrap: balance;
+  }
+  .hero-copy .tagline {
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin: 0 0 2.2rem;
+    max-width: 30ch;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 1px solid var(--ink);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--wall);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-frame {
+    position: relative;
+  }
+  .hero-frame img {
+    width: 100%;
+    display: block;
+    box-shadow: 0 24px 50px -20px rgba(28, 26, 23, 0.35);
+  }
+  .hero-frame .cap {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-top: 0.7rem;
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 3rem; text-align: center; }
+    .hero-copy .tagline { max-width: none; margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+  }
+
+  /* ---------- sections ---------- */
+  section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 5rem 1.75rem;
+  }
+  .section-label {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.6rem;
+  }
+  h2 {
+    font-weight: 400;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    margin: 0 0 1.8rem;
+    text-wrap: balance;
+  }
+
+  /* ---------- about ---------- */
+  .about {
+    background: var(--wall-raised);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about p {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    margin: 0 0 1.2rem;
+  }
+  blockquote {
+    margin: 1.8rem 0 0;
+    padding-right: 1.1rem;
+    border-right: 3px solid var(--accent);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 760px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- gallery ---------- */
+  .lead-note {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: -1.2rem 0 2.4rem;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2.2rem 1.6rem;
+  }
+  .piece figure { margin: 0; }
+  .piece img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    background: var(--wall-raised);
+  }
+  .piece figcaption {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    margin-top: 0.75rem;
+  }
+  .piece .p-title {
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    font-style: italic;
+  }
+  .piece .p-meta {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-top: 0.15rem;
+  }
+  .piece .p-price {
+    font-size: 0.88rem;
+    margin-top: 0.3rem;
+    letter-spacing: 0.02em;
+  }
+  .gallery-cta {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  /* ---------- recognition ---------- */
+  .recognition {
+    background: var(--ink);
+    color: var(--wall);
+    border-radius: 3px;
+  }
+  .recognition .section-label { color: #d98f8a; }
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .rec-grid .num {
+    font-family: Georgia, serif;
+    font-size: 2.6rem;
+    font-style: italic;
+    color: #d98f8a;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .rec-grid .label {
+    font-size: 0.92rem;
+    color: #cfc9bf;
+    line-height: 1.5;
+  }
+  .press {
+    margin-top: 2.8rem;
+    padding-top: 2.2rem;
+    border-top: 1px solid #3a3733;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #e8e3da;
+    max-width: 60ch;
+  }
+  .press cite {
+    display: block;
+    margin-top: 0.8rem;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-style: normal;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9b948a;
+  }
+  @media (max-width: 700px) {
+    .rec-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  }
+
+  /* ---------- where to buy ---------- */
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .channel {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 1.3rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .channel .name { font-size: 0.98rem; }
+  .channel .status {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--wall-raised);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* ---------- contact ---------- */
+  .contact {
+    text-align: center;
+  }
+  .contact p {
+    font-size: 1.15rem;
+    max-width: 46ch;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  footer {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    text-align: center;
+    padding: 2.5rem 1.75rem 3.5rem;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="wordmark">Yolanda Gilad</span>
+  <ul class="sans">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Works</a></li>
+    <li><a href="#recognition">Exhibitions</a></li>
+    <li><a href="#buy">Where to Buy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow sans">Original abstract paintings</p>
+    <h1>Rich color.<br>Real emotion.</h1>
+    <p class="tagline">Original oil and acrylic paintings by Yolanda Gilad, Haifa — thirty years of exhibited work, one canvas at a time.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#gallery">View Available Works</a>
+      <a class="btn btn-secondary" href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="hero-frame">
+    <img src="images/universe.jpg" alt="Universe, oil painting by Yolanda Gilad">
+    <p class="cap">Universe — oil, 2008</p>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-label sans">About the artist</p>
+      <h2>Yolanda Gilad</h2>
+    </div>
+    <div>
+      <p>Yolanda Gilad is an Israeli abstract painter — mainly oil, more recently also acrylic — based in Haifa. She loved painting as a child, and returned to it seriously years later as a high school English teacher, when a professional-development course reconnected her with that early passion. From there she developed her own personal style independently.</p>
+      <p>She served as chairwoman of the Free Painters Organization in Haifa for over twenty years, and has taken part in more than fifty documented solo and group exhibitions across Israel since 2000, along with exhibitions abroad including Moscow.</p>
+      <p>Her work is defined by rich, saturated color and emotional intensity, often returning to themes of flowers, trees, and human figures.</p>
+      <blockquote>"My paintings are part of me — my whole soul is in them."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <p class="section-label sans">Selected works</p>
+  <h2>Available originals</h2>
+  <p class="lead-note">A sample spanning the full range of sizes and prices. Every piece is a one-of-a-kind original — nothing shown here is a print or reproduction.</p>
+  <div class="gallery">
+
+    <div class="piece"><figure>
+      <img src="images/dream.jpg" alt="Dream, oil painting by Yolanda Gilad, 2009">
+      <figcaption><div class="p-title">Dream</div><div class="p-meta">Oil, 2009 · 70×90 cm</div><div class="p-price">$3,000</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/universe.jpg" alt="Universe, oil painting by Yolanda Gilad, 2008">
+      <figcaption><div class="p-title">Universe</div><div class="p-meta">Oil, 2008 · 80×70 cm</div><div class="p-price">$3,000</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/game.jpg" alt="Game, oil painting by Yolanda Gilad, 2008">
+      <figcaption><div class="p-title">Game</div><div class="p-meta">Oil, 2008 · 90×80 cm</div><div class="p-price">$3,000</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/snow.jpg" alt="Snow, acrylic painting by Yolanda Gilad, 2024">
+      <figcaption><div class="p-title">Snow</div><div class="p-meta">Acrylic, 2024 · 60×90 cm</div><div class="p-price">$3,000</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/illumination.jpg" alt="Illumination, oil painting by Yolanda Gilad, 2006">
+      <figcaption><div class="p-title">Illumination</div><div class="p-meta">Oil, 2006 · 60×70 cm</div><div class="p-price">$2,700</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/prayer.jpg" alt="Prayer, oil painting by Yolanda Gilad, 2006">
+      <figcaption><div class="p-title">Prayer</div><div class="p-meta">Oil, 2006 · 60×70 cm</div><div class="p-price">$2,700</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/a-new-world.jpg" alt="A New World, acrylic painting by Yolanda Gilad, 2022">
+      <figcaption><div class="p-title">A New World</div><div class="p-meta">Acrylic, 2022 · 60×80 cm</div><div class="p-price">$2,700</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/pink-trees.jpg" alt="Pink Trees, acrylic painting by Yolanda Gilad, 2022">
+      <figcaption><div class="p-title">Pink Trees</div><div class="p-meta">Acrylic, 2022 · 80×60 cm</div><div class="p-price">$2,700</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/dancing-on-the-rainbow.jpg" alt="Dancing on the Rainbow, acrylic painting by Yolanda Gilad, 2000">
+      <figcaption><div class="p-title">Dancing on the Rainbow</div><div class="p-meta">Acrylic, 2000 · 50×70 cm</div><div class="p-price">$2,400</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/reflection.jpg" alt="Reflection, oil painting by Yolanda Gilad, 2005">
+      <figcaption><div class="p-title">Reflection</div><div class="p-meta">Oil, 2005 · 60×60 cm</div><div class="p-price">$2,400</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/sunrise-on-the-mountain.jpg" alt="Sunrise on the Mountain, mixed media painting by Yolanda Gilad, 2000">
+      <figcaption><div class="p-title">Sunrise on the Mountain</div><div class="p-meta">Mixed media, 2000 · 50×70 cm</div><div class="p-price">$2,400</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/serenity.jpg" alt="Serenity, acrylic painting by Yolanda Gilad, 2026">
+      <figcaption><div class="p-title">Serenity</div><div class="p-meta">Acrylic, 2026 · 50×70 cm</div><div class="p-price">$2,400</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/whirlwind.jpg" alt="Whirlwind, oil painting by Yolanda Gilad, 2003">
+      <figcaption><div class="p-title">Whirlwind</div><div class="p-meta">Oil, 2003 · 50×65 cm</div><div class="p-price">$2,100</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/magic.jpg" alt="Magic, acrylic painting by Yolanda Gilad, 2023">
+      <figcaption><div class="p-title">Magic</div><div class="p-meta">Acrylic, 2023 · 40×80 cm</div><div class="p-price">$2,100</div></figcaption>
+    </figure></div>
+
+    <div class="piece"><figure>
+      <img src="images/optimism.jpg" alt="Optimism, acrylic painting by Yolanda Gilad, 2022">
+      <figcaption><div class="p-title">Optimism</div><div class="p-meta">Acrylic, 2022 · 40×50 cm</div><div class="p-price">$1,800</div></figcaption>
+    </figure></div>
+
+  </div>
+  <p class="gallery-cta sans"><a class="btn btn-secondary" href="#buy">See the full collection →</a></p>
+</section>
+
+<section class="recognition" id="recognition">
+  <p class="section-label sans">Exhibitions &amp; recognition</p>
+  <h2>Three decades of exhibited work</h2>
+  <div class="rec-grid">
+    <div>
+      <div class="num">50+</div>
+      <div class="label">Solo and group exhibitions across Israel, 2000–present, plus exhibitions abroad including Moscow.</div>
+    </div>
+    <div>
+      <div class="num">20+</div>
+      <div class="label">Years as chairwoman of the Free Painters Organization in Haifa (since 2002).</div>
+    </div>
+    <div>
+      <div class="num">167</div>
+      <div class="label">Original paintings available, spanning three decades of style and subject.</div>
+    </div>
+  </div>
+  <p class="press">"Yolanda combines a cubist style with a modern approach and a personal touch. Her works overflow with harmony, power, original flair, and rich imagination."<cite>— Haifa press</cite></p>
+</section>
+
+<section id="buy">
+  <p class="section-label sans">Where to buy</p>
+  <h2>Available on</h2>
+  <div class="channels sans">
+    <div class="channel"><span class="name">ArtPal</span><span class="status">Coming soon</span></div>
+    <div class="channel"><span class="name">Saatchi Art</span><span class="status">Coming soon</span></div>
+    <div class="channel"><span class="name">Pinterest</span><span class="status">Coming soon</span></div>
+    <div class="channel"><span class="name">Instagram</span><span class="status">Coming soon</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="section-label sans">Get in touch</p>
+  <h2>Interested in a piece?</h2>
+  <p>Looking for a custom selection for your home, office, or hospitality space? Reach out — every inquiry is answered personally.</p>
+  <a class="btn btn-primary" href="mailto:REPLACE_WITH_CONTACT_EMAIL">Contact Yolanda</a>
+</section>
+
+<footer>© Yolanda Gilad. All paintings are original works.</footer>
+
+</body>
+</html>
