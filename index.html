@@ -304,7 +304,8 @@
     justify-content: space-between;
     gap: 1rem;
   }
-  .channel .name { font-size: 0.98rem; }
+  .channel .name { font-size: 0.98rem; text-decoration: none; }
+  a.name:hover, a.name:focus-visible { color: var(--accent); text-decoration: underline; }
   .channel .status {
     font-size: 0.72rem;
     letter-spacing: 0.04em;
@@ -334,13 +335,18 @@
     color: var(--ink-soft);
     font-size: 0.82rem;
   }
+  footer p { margin: 0 0 0.6rem; }
+  footer p:last-child { margin-bottom: 0; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
 </style>
+<link rel="stylesheet" href="a11y-widget.css">
 </head>
 <body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <nav>
   <span class="wordmark">Yolanda Gilad</span>
@@ -353,6 +359,7 @@
   </ul>
 </nav>
 
+<main id="main-content">
 <header class="hero">
   <div class="hero-copy">
     <p class="eyebrow sans">Original abstract paintings</p>
@@ -495,7 +502,7 @@
   <div class="channels sans">
     <div class="channel"><span class="name">ArtPal</span><span class="status">Coming soon</span></div>
     <div class="channel"><span class="name">Saatchi Art</span><span class="status">Coming soon</span></div>
-    <div class="channel"><span class="name">Pinterest</span><span class="status">Coming soon</span></div>
+    <div class="channel"><a class="name" href="https://www.pinterest.com/yolandagilad/" target="_blank" rel="noopener" aria-label="Pinterest (opens in a new tab)">Pinterest</a><span class="status">Live</span></div>
     <div class="channel"><span class="name">Instagram</span><span class="status">Coming soon</span></div>
   </div>
 </section>
@@ -506,8 +513,14 @@
   <p>Looking for a custom selection for your home, office, or hospitality space? Reach out — every inquiry is answered personally.</p>
   <a class="btn btn-primary" href="mailto:yolanda@yolandagilad.com">Contact Yolanda</a>
 </section>
+</main>
 
-<footer>© Yolanda Gilad. All paintings are original works.</footer>
+<footer>
+  <p>© Yolanda Gilad. All paintings are original works.</p>
+  <p><a href="accessibility.html">Accessibility Statement</a> · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+<script src="a11y-widget.js"></script>
 
 </body>
 </html>
